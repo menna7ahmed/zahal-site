@@ -403,6 +403,12 @@ footer{background:var(--dark); color:#8f8199; padding:0 0 34px; font-size:11.5px
 }
 
 
+/* ---------- draft bar ---------- */
+.draft-bar{background:#fff8f4; border-top:1px solid #f7d9cc; color:#8a4a2e; font-size:11.5px; text-align:center;
+  padding:6px 14px; line-height:1.5; letter-spacing:.2px}
+.draft-bar b{font-weight:700}
+@media (max-width:560px){ .draft-bar{font-size:10.5px; padding:5px 10px} }
+
 /* ---------- responsive ---------- */
 @media (max-width:980px){
   .hero-grid{grid-template-columns:1fr; gap:36px}
@@ -444,6 +450,7 @@ footer{background:var(--dark); color:#8f8199; padding:0 0 34px; font-size:11.5px
     <a class="btn btn-p nav-wa" href="../#contact">كلّمنا</a>
     <button class="nav-burger" type="button" aria-label="menu" aria-expanded="false">&#9776;</button>
   </div>
+  <div class="draft-bar">نسخة مقترحة للمراجعة — مش الموقع الرسمي لزاهل</div>
 </header>
 <script>
 document.addEventListener('click', function (e) {
@@ -452,7 +459,8 @@ document.addEventListener('click', function (e) {
   if (btn) { var on = links.classList.toggle('open'); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); return; }
   if (!e.target.closest('.nav-links')) links.classList.remove('open');
 });
-</script><main>
+</script>
+<main>
 <section class="sp-hero">
   <div class="wrap">
     <span class="pill"><span class="dot"></span> سياسة الخصوصية</span>
