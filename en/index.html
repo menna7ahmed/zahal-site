@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zahal — answers your customers in six seconds</title>
+<title>Zahal — answers your customers, books them in, and hands over to your team</title>
 <meta name="description" content="Zahal answers your customers on WhatsApp, calls and your site, books them in, and hands over to your team with a summary. Voice and text, Arabic and English.">
-<meta property="og:title" content="Zahal — answers your customers in six seconds">
+<meta property="og:title" content="Zahal — answers your customers, books them in, and hands over to your team">
 <meta property="og:description" content="Zahal answers your customers on WhatsApp, calls and your site, books them in, and hands over to your team with a summary. Voice and text, Arabic and English.">
 <meta property="og:type" content="website">
 <link rel="alternate" hreflang="ar" href="https://menna7ahmed.github.io/zahal-site/">
@@ -405,6 +405,12 @@ footer{background:var(--dark); color:#8f8199; padding:0 0 34px; font-size:11.5px
 }
 
 
+/* ---------- draft bar ---------- */
+.draft-bar{background:#fff8f4; border-top:1px solid #f7d9cc; color:#8a4a2e; font-size:11.5px; text-align:center;
+  padding:6px 14px; line-height:1.5; letter-spacing:.2px}
+.draft-bar b{font-weight:700}
+@media (max-width:560px){ .draft-bar{font-size:10.5px; padding:5px 10px} }
+
 /* ---------- responsive ---------- */
 @media (max-width:980px){
   .hero-grid{grid-template-columns:1fr; gap:36px}
@@ -446,6 +452,7 @@ footer{background:var(--dark); color:#8f8199; padding:0 0 34px; font-size:11.5px
     <a class="btn btn-p nav-wa" href="../index.html#contact">Talk to us</a>
     <button class="nav-burger" type="button" aria-label="menu" aria-expanded="false">&#9776;</button>
   </div>
+  <div class="draft-bar">Proposed page for review — not Zahal's official site</div>
 </header>
 <script>
 document.addEventListener('click', function (e) {
@@ -454,12 +461,13 @@ document.addEventListener('click', function (e) {
   if (btn) { var on = links.classList.toggle('open'); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); return; }
   if (!e.target.closest('.nav-links')) links.classList.remove('open');
 });
-</script><main>
+</script>
+<main>
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
       <span class="pill"><span class="dot"></span> Voice and WhatsApp · 24/7 · Arabic and English</span>
-      <h1>Zahal answers your customers in <span class="hl">six&nbsp;seconds</span>, books them in, and hands over to your team when it matters.</h1>
+      <h1>Zahal answers your customers <span class="hl">around the clock</span>, books them in, and hands over to your team when it matters.</h1>
       <p class="lead">Not canned replies. Zahal learns your services, prices and opening hours, answers on WhatsApp, calls and your website in your team's voice, and hands your staff a customer who is ready — with the conversation summarised.</p>
       <div class="hero-cta">
         <a class="btn btn-o" href="#demo">Try the live demo</a>
@@ -479,7 +487,7 @@ document.addEventListener('click', function (e) {
       </div>
       <div class="chat-body">
         <div class="msg in">Evening — do you have 3-bedroom units north of Riyadh? What's the instalment?<span class="tm">11:42 pm</span></div>
-        <div class="msg out">Hello — we have 140 m² three-bedroom units at Al Narjis. Would you rather move in soon or pay over a plan?<span class="tm">11:42 pm · replied in 4 seconds</span></div>
+        <div class="msg out">Hello — we have 140 m² three-bedroom units at Al Narjis. Would you rather move in soon or pay over a plan?<span class="tm">11:42 pm · replied instantly</span></div>
         <div class="msg in">Ready to move, budget around 1.2m<span class="tm">11:43 pm</span></div>
         <div class="msg out">We have three units in that range. The nearest visits are tomorrow 6pm or Thursday 5pm — which works?<span class="tm">11:43 pm</span></div>
         <div class="msg in">Tomorrow 6<span class="tm">11:44 pm</span></div>
@@ -488,7 +496,7 @@ document.addEventListener('click', function (e) {
           <b>↪ Handed to the sales team</b>
           <span class="sum">Qualified buyer · 3-bedroom · budget 1.2m · visit tomorrow 6pm</span>
         </div>
-        <div class="speed">The whole conversation took two minutes — no staff involved</div>
+        <div class="speed">The whole conversation, handled without staff</div>
       </div>
     </div>
   </div>
@@ -654,7 +662,7 @@ document.addEventListener('click', function (e) {
           <div class="chat-top">
             <div class="chat-av"><img src="../assets/logo-icon.png" alt=""></div>
             <div class="chat-who">Zahal <small id="demoSub">Real estate · replying now</small></div>
-            <span class="chat-badge">Demo</span>
+            <span class="chat-badge">Demo — written replies</span>
           </div>
           <div class="demo-log" id="demoLog" aria-live="polite"></div>
           <div class="chips" id="demoChips"></div>
