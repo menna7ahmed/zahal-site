@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأمان والبيانات — زاهل</title>
+<meta name="description" content="إيه اللي بيحصل ببيانات المحادثات في زاهل: مكان التخزين، الوصول، الحذف، PDPL، وSOC 2 وISO كأهداف بتاريخ.">
+<meta property="og:title" content="الأمان والبيانات — زاهل">
+<meta property="og:description" content="إيه اللي بيحصل ببيانات المحادثات في زاهل: مكان التخزين، الوصول، الحذف، PDPL، وSOC 2 وISO كأهداف بتاريخ.">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="ar" href="https://menna7ahmed.github.io/zahal-site/security/index.html">
+<link rel="canonical" href="https://menna7ahmed.github.io/zahal-site/security/index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="../assets/logo-icon.png">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --o:#fe5f38; --p:#62326e; --pd:#4a2354; --ink:#1f1424; --mut:#5e5065;
+  --ln:#e8dfeb; --sf:#f6f1f7; --t:#40aebd; --dark:#160e1a;
+  --r:20px; --max:1120px;
+  --shadow:0 1px 2px rgba(31,20,36,.04), 0 14px 34px -14px rgba(31,20,36,.16);
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:#fff; color:var(--ink);
+  font-family:"Readex Pro","Segoe UI",Tahoma,sans-serif;
+  font-weight:400; line-height:1.8; letter-spacing:0;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4{margin:0; line-height:1.4; font-weight:700; letter-spacing:-.2px; text-wrap:balance}
+.ck{width:13px; height:13px; display:inline-block; vertical-align:-2px; color:#1f9c57; margin:0 1px}
+p{margin:0}
+a{color:inherit; text-decoration:none}
+img{max-width:100%; display:block}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 22px}
+section{scroll-margin-top:80px}
+
+/* ---------- nav ---------- */
+.nav{position:sticky; top:0; z-index:40; background:rgba(255,255,255,.88); backdrop-filter:blur(14px); border-bottom:1px solid rgba(232,223,235,.9)}
+.nav-in{display:flex; align-items:center; justify-content:space-between; gap:16px; height:70px}
+.brand{display:flex; align-items:center; gap:9px}
+.brand img{width:34px; height:auto}
+.brand b{display:block; font-size:17px; font-weight:700; line-height:1.1; color:var(--p)}
+.brand small{display:block; font-size:9px; letter-spacing:2.4px; color:var(--mut); line-height:1.5; font-weight:500}
+.nav-links{display:flex; align-items:center; gap:26px; font-size:14px; color:var(--mut); font-weight:500}
+.nav-links a:hover{color:var(--p)}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; cursor:pointer;
+  font-family:inherit; font-weight:600; font-size:15px; padding:13px 22px; border-radius:14px; transition:.18s ease; white-space:nowrap}
+.btn-o{background:var(--o); color:#fff; box-shadow:0 10px 24px -10px rgba(254,95,56,.75)}
+.btn-o:hover{transform:translateY(-1px); box-shadow:0 14px 28px -10px rgba(254,95,56,.85)}
+.btn-p{background:var(--p); color:#fff}
+.btn-p:hover{background:var(--pd)}
+.btn-g{background:#fff; color:var(--ink); border:1px solid var(--ln)}
+.btn-g:hover{border-color:#d9c9e0}
+.nav .btn{padding:10px 18px; font-size:14px}
+.nav-wa{display:flex}
+
+/* ---------- hero ---------- */
+.hero{position:relative; overflow:hidden; padding:58px 0 34px;
+  background:radial-gradient(130% 90% at 100% 0%, #f8eefc 0%, #ffffff 58%)}
+.hero::after{content:""; position:absolute; inset-inline-start:-140px; top:40px; width:340px; height:340px;
+  background:radial-gradient(circle, rgba(254,95,56,.12), rgba(254,95,56,0) 70%); pointer-events:none}
+.hero-grid{display:grid; grid-template-columns:1.03fr .97fr; gap:52px; align-items:center; position:relative}
+.pill{display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--ln);
+  color:var(--p); font-size:12.5px; font-weight:500; padding:7px 14px; border-radius:999px; box-shadow:0 2px 10px -6px rgba(31,20,36,.3)}
+.dot{width:7px; height:7px; border-radius:50%; background:#1f9c57; box-shadow:0 0 0 4px rgba(31,156,87,.14)}
+h1{font-size:clamp(27px,3.1vw,42px); margin:18px 0 0; line-height:1.42}
+h1 .hl{color:var(--o)}
+.hero p.lead{font-size:clamp(15px,1.35vw,17.5px); color:var(--mut); margin-top:16px; max-width:34em; line-height:1.85}
+.hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
+.hero-facts{display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:26px; font-size:13px; color:var(--mut)}
+.hero-facts span{display:flex; align-items:center; gap:7px}
+.tick{width:16px; height:16px; flex:none; color:#1f9c57}
+
+/* ---------- chat demo ---------- */
+.chat{background:#fff; border:1px solid var(--ln); border-radius:24px; overflow:hidden;
+  box-shadow:0 30px 70px -30px rgba(98,50,110,.42), 0 2px 6px rgba(31,20,36,.05)}
+.chat-top{display:flex; align-items:center; gap:10px; padding:12px 15px; background:linear-gradient(100deg,var(--p),var(--pd)); color:#fff}
+.chat-av{width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.16); display:flex; align-items:center; justify-content:center; flex:none}
+.chat-av img{width:20px; height:auto}
+.chat-who{font-size:13.5px; font-weight:600; line-height:1.3}
+.chat-who small{display:block; font-size:10.5px; font-weight:400; color:rgba(255,255,255,.72)}
+.chat-badge{margin-inline-start:auto; font-size:10px; font-weight:600; padding:4px 9px; border-radius:999px;
+  background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.26); letter-spacing:.2px}
+.chat-body{padding:16px 14px 18px; display:flex; flex-direction:column; gap:9px;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(98,50,110,.05), transparent 42%),
+    radial-gradient(circle at 82% 78%, rgba(254,95,56,.06), transparent 46%),
+    #f7f2f9;
+  min-height:392px}
+.msg{max-width:84%; font-size:13px; line-height:1.75; padding:9px 13px 7px; border-radius:15px; position:relative; box-shadow:0 1px 2px rgba(31,20,36,.06)}
+.msg .tm{display:block; font-size:9.5px; color:#9b8fa3; margin-top:3px; letter-spacing:.2px}
+.msg.in{background:#fff; border:1px solid #eee5f1; border-start-start-radius:5px; align-self:flex-start}
+.msg.out{background:#efe0f6; border:1px solid #e5d2ef; border-start-end-radius:5px; align-self:flex-end; color:#2b1431}
+.msg.out .tm{color:#8b6f95}
+.handoff{align-self:stretch; background:#fff; border:1px solid var(--ln); border-inline-start:3px solid var(--o);
+  border-radius:12px; padding:10px 12px; font-size:11.5px; line-height:1.7; color:var(--mut)}
+.handoff b{display:flex; align-items:center; gap:6px; color:var(--ink); font-size:11.5px; margin-bottom:3px}
+.handoff .sum{color:var(--ink); font-weight:500}
+.speed{align-self:flex-end; font-size:10px; color:#1f9c57; background:rgba(31,156,87,.1); padding:3px 9px; border-radius:999px; font-weight:600}
+
+/* ---------- proof ---------- */
+.proof{padding:34px 0 8px}
+.proof-head{display:flex; align-items:center; gap:10px; font-size:12px; color:var(--mut); margin-bottom:14px}
+.proof-head::after{content:""; flex:1; height:1px; background:var(--ln)}
+.proof-grid{display:grid; grid-template-columns:repeat(3,1fr) 1.05fr 1.25fr; gap:12px}
+.ph{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; text-align:center;
+  min-height:76px; border:1.5px dashed #d6c7dd; border-radius:14px; background:#fcfafd; color:#8d7f96;
+  font-size:11.5px; font-weight:500; padding:8px}
+.ph .big{font-size:15px; font-weight:700; color:#a392ad; letter-spacing:.5px}
+.ph .note{font-size:10px; font-weight:400; color:#a99cb1}
+.proof-note{font-size:11.5px; color:#8d7f96; margin-top:10px}
+
+/* ---------- generic section ---------- */
+.sec{padding:72px 0}
+.sec-sf{background:var(--sf)}
+.eyebrow{font-size:12.5px; font-weight:600; color:var(--o); letter-spacing:.3px; margin-bottom:10px}
+h2{font-size:clamp(22px,2.7vw,34px); line-height:1.45}
+.sec-lead{color:var(--mut); font-size:15.5px; margin-top:12px; max-width:44em}
+.head-c{text-align:center; margin:0 auto; max-width:640px}
+
+/* ---------- problem ---------- */
+.prob-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:36px}
+.card{background:#fff; border:1px solid var(--ln); border-radius:18px; padding:22px; box-shadow:0 1px 2px rgba(31,20,36,.03)}
+.prob-card .when{display:inline-flex; align-items:center; gap:7px; font-size:11.5px; font-weight:600; color:var(--p);
+  background:#f3e8f7; padding:5px 11px; border-radius:999px; margin-bottom:12px}
+.prob-card h3{font-size:16px; margin-bottom:7px}
+.prob-card p{font-size:13.5px; color:var(--mut); line-height:1.8}
+.punch{text-align:center; margin-top:34px; font-size:clamp(17px,2vw,23px); font-weight:600; line-height:1.6}
+.punch span{color:var(--o)}
+
+/* ---------- how ---------- */
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:38px}
+.step{position:relative; background:#fff; border:1px solid var(--ln); border-radius:18px; padding:26px 22px 22px}
+.step .n{width:38px; height:38px; border-radius:12px; background:var(--o); color:#fff; font-weight:700; font-size:15px;
+  display:flex; align-items:center; justify-content:center; margin-bottom:14px; box-shadow:0 8px 18px -8px rgba(254,95,56,.8)}
+.step h3{font-size:16.5px; margin-bottom:6px}
+.step p{font-size:13.5px; color:var(--mut)}
+.step .tag{display:block; margin-top:12px; font-size:11.5px; color:var(--p); font-weight:500; background:#f7f0fa; border-radius:9px; padding:7px 10px}
+
+/* ---------- what it does ---------- */
+.does-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:38px}
+.feat{background:#fff; border:1px solid var(--ln); border-radius:18px; padding:22px; display:flex; flex-direction:column}
+.feat-top{display:flex; align-items:center; gap:11px; margin-bottom:9px}
+.ic{width:36px; height:36px; border-radius:11px; background:#f3e8f7; color:var(--p); display:flex; align-items:center; justify-content:center; flex:none}
+.ic svg{width:19px; height:19px}
+.feat h3{font-size:16px}
+.feat p{font-size:13.5px; color:var(--mut); margin-bottom:14px}
+.mini{margin-top:auto; background:var(--sf); border:1px solid #efe6f2; border-radius:14px; padding:11px; display:flex; flex-direction:column; gap:6px}
+.mini-label{font-size:10px; color:#9c8ea4; font-weight:500; letter-spacing:.2px}
+.mb{font-size:11.5px; line-height:1.65; padding:7px 10px; border-radius:11px; max-width:92%; background:#fff; border:1px solid #ece3f0; color:#3a2b42}
+.mb.z{background:#efe0f6; border-color:#e5d2ef; align-self:flex-end; color:#2b1431}
+.mb.ok{background:#eaf7ef; border-color:#cfeada; color:#17663a; font-weight:500}
+
+/* ---------- sectors ---------- */
+.sector-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:36px}
+.sector{border:1px solid var(--ln); border-radius:18px; padding:24px 22px; background:#fff; position:relative; overflow:hidden}
+.sector::before{content:""; position:absolute; inset-inline:0; top:0; height:4px; background:var(--p)}
+.sector:nth-child(2)::before{background:var(--o)}
+.sector:nth-child(3)::before{background:var(--t)}
+.sector h3{font-size:17px; margin:6px 0 8px}
+.sector p{font-size:13.5px; color:var(--mut)}
+.sector-more{display:inline-block; margin-top:14px; font-size:12.5px; font-weight:600; color:var(--p)}
+.sector-more:hover{color:var(--o)}
+.sector .kv{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+.chip{font-size:11px; background:var(--sf); border:1px solid #efe6f2; color:#5e5065; padding:4px 9px; border-radius:8px}
+
+/* ---------- pricing ---------- */
+.price-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:40px; align-items:start}
+.plan{background:#fff; border:1px solid var(--ln); border-radius:20px; padding:26px 22px; display:flex; flex-direction:column; box-shadow:var(--shadow)}
+.plan.feat-plan{border:2px solid var(--p); box-shadow:0 26px 60px -30px rgba(98,50,110,.5); position:relative}
+.badge{position:absolute; top:-13px; inset-inline-start:50%; transform:translateX(50%); background:var(--o); color:#fff;
+  font-size:11px; font-weight:600; padding:5px 13px; border-radius:999px; white-space:nowrap}
+.plan h3{font-size:17px; color:var(--p)}
+.plan .for{font-size:12px; color:var(--mut); margin-top:3px}
+.price{display:flex; align-items:baseline; gap:6px; margin:14px 0 4px}
+.price b{font-size:34px; font-weight:700; letter-spacing:-1px; line-height:1}
+.price span{font-size:12px; color:var(--mut)}
+.vat{font-size:10.5px; color:#9b8fa3}
+.plan ul{list-style:none; padding:0; margin:16px 0 20px; display:flex; flex-direction:column; gap:9px}
+.plan li{display:flex; gap:9px; font-size:13px; color:#453a4c; line-height:1.6}
+.plan li svg{width:15px; height:15px; flex:none; margin-top:4px; color:#1f9c57}
+.plan .btn{width:100%; margin-top:auto}
+.fine{font-size:11.5px; color:var(--mut); margin-top:22px; line-height:1.9; background:#fff; border:1px solid var(--ln); border-radius:14px; padding:16px 18px}
+.fine b{color:var(--ink); font-weight:600}
+
+/* ---------- faq ---------- */
+.faq-list{max-width:780px; margin:34px auto 0; display:flex; flex-direction:column; gap:10px}
+details{background:#fff; border:1px solid var(--ln); border-radius:14px; padding:2px 18px}
+details[open]{border-color:#d9c8e2; box-shadow:0 10px 24px -18px rgba(31,20,36,.3)}
+summary{cursor:pointer; list-style:none; padding:15px 0; font-size:14.5px; font-weight:600; display:flex; align-items:center; gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+"; margin-inline-start:auto; color:var(--p); font-weight:400; font-size:19px; line-height:1}
+details[open] summary::after{content:"–"}
+details p{font-size:13.5px; color:var(--mut); padding:0 0 16px; line-height:1.85}
+
+/* ---------- contact ---------- */
+.contact{background:var(--dark); color:#f4eef6; padding:74px 0 60px; position:relative; overflow:hidden}
+.contact::before{content:""; position:absolute; inset-inline-end:-120px; top:-120px; width:420px; height:420px;
+  background:radial-gradient(circle, rgba(254,95,56,.22), transparent 68%)}
+.contact-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:46px; align-items:center; position:relative}
+.contact h2{color:#fff}
+.contact p.lead{color:#bcaec2; font-size:15px; margin-top:12px}
+.contact-list{display:flex; flex-direction:column; gap:10px; margin-top:26px}
+.crow{display:flex; align-items:center; gap:12px; background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.1);
+  border-radius:13px; padding:12px 15px; font-size:14px; color:#fff}
+.crow .lbl{font-size:11px; color:#a897b0; display:block; line-height:1.4}
+.crow .val{font-weight:500; unicode-bidi:plaintext; direction:ltr; text-align:start}
+.crow svg{width:17px; height:17px; color:#d6a9e2; flex:none}
+.cbox{background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.11); border-radius:22px; padding:26px}
+.cbox h3{font-size:18px; color:#fff}
+.cbox p{font-size:13px; color:#bcaec2; margin:8px 0 18px}
+.cbox .btn{width:100%}
+.cbox small{display:block; text-align:center; font-size:11px; color:#8f8199; margin-top:12px}
+footer{background:var(--dark); color:#8f8199; padding:0 0 34px; font-size:11.5px; border-top:1px solid rgba(255,255,255,.07)}
+.foot-in{display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; padding-top:22px}
+
+/* ---------- live demo ---------- */
+.demo-wrap{display:grid; grid-template-columns:.82fr 1.18fr; gap:36px; align-items:start; margin-top:34px}
+.demo-side h3{font-size:19px; margin-bottom:8px}
+.demo-side p{font-size:13.5px; color:var(--mut)}
+.demo-points{list-style:none; padding:0; margin:18px 0 0; display:flex; flex-direction:column; gap:11px}
+.demo-points li{display:flex; gap:9px; font-size:13px; color:#453a4c; line-height:1.7}
+.demo-points svg{width:16px; height:16px; flex:none; margin-top:4px; color:#1f9c57}
+.sectors-pick{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px}
+.spick{border:1px solid var(--ln); background:#fff; color:var(--mut); font-family:inherit; font-size:13px; font-weight:500;
+  padding:9px 16px; border-radius:999px; cursor:pointer; transition:.15s ease}
+.spick:hover{border-color:#d9c8e2; color:var(--p)}
+.spick[aria-pressed="true"]{background:var(--p); border-color:var(--p); color:#fff; box-shadow:0 10px 20px -12px rgba(98,50,110,.9)}
+.demo-chat{background:#fff; border:1px solid var(--ln); border-radius:22px; box-shadow:0 24px 60px -30px rgba(98,50,110,.4); overflow:hidden; display:flex; flex-direction:column}
+.demo-log{padding:15px 14px; display:flex; flex-direction:column; gap:9px; background:#f7f2f9; overflow-y:auto;
+  height:min(360px,52vh); min-height:250px; scroll-behavior:smooth; overscroll-behavior:contain}
+.demo-log .msg{max-width:88%}
+.demo-form{display:flex; gap:8px; padding:11px; border-top:1px solid var(--ln); background:#fff}
+.demo-input{flex:1; min-width:0; border:1px solid var(--ln); background:#fbf9fc; border-radius:12px; padding:12px 14px;
+  font-family:inherit; font-size:14px; color:var(--ink); outline:none; transition:.15s}
+.demo-input::placeholder{color:#a99cb1}
+.demo-input:focus{border-color:var(--p); background:#fff; box-shadow:0 0 0 3px rgba(98,50,110,.1)}
+.demo-send{border:0; background:var(--o); color:#fff; width:46px; border-radius:12px; cursor:pointer; flex:none;
+  display:flex; align-items:center; justify-content:center; transition:.15s}
+.demo-send:hover{background:#f04f28}
+.demo-send svg{width:19px; height:19px}
+.chips{display:flex; flex-wrap:wrap; gap:6px; padding:0 11px 11px; background:#fff}
+.chip-btn{font-family:inherit; font-size:11.5px; color:var(--p); background:#f7f0fa; border:1px solid #eddcf4;
+  border-radius:999px; padding:7px 12px; cursor:pointer; transition:.15s}
+.chip-btn:hover{background:#efe0f6}
+.typing{display:flex; gap:4px; align-self:flex-start; background:#fff; border:1px solid #eee5f1; padding:11px 13px; border-radius:15px}
+.typing i{width:6px; height:6px; border-radius:50%; background:#c0a9cb; animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.soft-close{align-self:stretch; background:#fff; border:1px solid var(--ln); border-inline-start:3px solid var(--o);
+  border-radius:12px; padding:11px 13px; font-size:11.5px; color:var(--mut); line-height:1.7}
+.soft-close b{display:block; color:var(--ink); font-size:12.5px; margin-bottom:2px}
+.soft-close a{color:var(--o); font-weight:600}
+.demo-note{font-size:11px; color:#9b8fa3; margin-top:10px; text-align:center}
+@media (max-width:980px){
+  .demo-wrap{grid-template-columns:1fr; gap:22px}
+  .demo-log{height:min(248px,31vh); min-height:190px}
+  .demo-side{order:2}
+}
+@media (max-width:560px){
+  .demo-log .msg{max-width:94%}
+  .demo-input{font-size:15px}
+  .spick{font-size:12px; padding:8px 13px}
+}
+
+
+/* ---------- nav extras ---------- */
+.nav-links{gap:20px}
+.nav-drop{position:relative}
+.nav-drop > a{display:flex; align-items:center; gap:4px; cursor:pointer}
+.nav-drop > a::after{content:"▾"; font-size:10px; opacity:.7}
+.nav-menu{position:absolute; top:100%; inset-inline-start:0; margin-top:8px; background:#fff; border:1px solid var(--ln);
+  border-radius:14px; box-shadow:0 18px 40px -20px rgba(31,20,36,.35); padding:6px; min-width:190px; display:none; z-index:50}
+.nav-drop:hover .nav-menu, .nav-drop:focus-within .nav-menu{display:block}
+.nav-menu a{display:block; padding:9px 12px; border-radius:9px; font-size:13.5px; color:var(--mut)}
+.nav-menu a:hover{background:var(--sf); color:var(--p)}
+.lang-link{font-size:12.5px; font-weight:600; color:var(--p); border:1px solid var(--ln); padding:7px 12px; border-radius:999px}
+.lang-link:hover{border-color:#d9c8e2}
+
+/* ---------- video slot ---------- */
+.video-slot{margin-top:34px}
+.vs-frame{position:relative; aspect-ratio:16/9; max-height:420px; border:2px dashed #d6c7dd; border-radius:20px;
+  background:linear-gradient(140deg,#fbf7fd,#f6f1f7 60%,#fdf3ef); display:flex; align-items:center; justify-content:center; overflow:hidden}
+.vs-frame::before{content:""; position:absolute; inset:0; background:
+  repeating-linear-gradient(45deg, rgba(98,50,110,.03) 0 12px, transparent 12px 24px); pointer-events:none}
+.vs-inner{text-align:center; padding:22px; max-width:520px; position:relative}
+.vs-badge{display:inline-block; font-size:11px; font-weight:600; color:var(--p); background:#fff; border:1px solid var(--ln);
+  padding:5px 12px; border-radius:999px; margin-bottom:12px}
+.vs-title{font-size:clamp(16px,2vw,21px); font-weight:700; margin-bottom:8px}
+.vs-inner p{font-size:13px; color:var(--mut); line-height:1.85}
+.vs-note{font-size:11.5px !important; color:#9b8fa3 !important; margin-top:8px}
+
+/* ---------- calculator ---------- */
+.calc{display:grid; grid-template-columns:.95fr 1.05fr; gap:26px; margin-top:34px; align-items:start}
+.calc-card{background:#fff; border:1px solid var(--ln); border-radius:20px; padding:24px; box-shadow:var(--shadow)}
+.field{margin-bottom:16px}
+.field label{display:block; font-size:13px; font-weight:600; margin-bottom:7px}
+.field .hint{font-size:11.5px; color:#9b8fa3; font-weight:400; margin-top:5px; display:block}
+.field input{width:100%; border:1px solid var(--ln); background:#fbf9fc; border-radius:12px; padding:12px 14px;
+  font-family:inherit; font-size:16px; color:var(--ink); outline:none; transition:.15s}
+.field input:focus{border-color:var(--p); background:#fff; box-shadow:0 0 0 3px rgba(98,50,110,.1)}
+.calc-out{background:linear-gradient(150deg,#160e1a,#2a1430); color:#fff; border-radius:20px; padding:24px; position:relative; overflow:hidden}
+.calc-out::after{content:""; position:absolute; inset-inline-end:-60px; top:-60px; width:220px; height:220px;
+  background:radial-gradient(circle, rgba(254,95,56,.28), transparent 70%)}
+.calc-out h3{font-size:15px; color:#d6a9e2; margin-bottom:14px; font-weight:600}
+.calc-nums{display:grid; grid-template-columns:1fr 1fr; gap:12px; position:relative}
+.calc-num{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:14px}
+.calc-num span{display:block; font-size:11.5px; color:#bcaec2; margin-bottom:4px}
+.calc-num b{font-size:26px; font-weight:700; letter-spacing:-.5px}
+.calc-num b i{font-size:12px; font-style:normal; color:#bcaec2; margin-inline-start:4px; font-weight:400}
+.calc-line{margin-top:14px; font-size:12.5px; color:#cdbfd4; line-height:1.9; position:relative; unicode-bidi:plaintext}
+.calc-line code{background:rgba(255,255,255,.09); border-radius:6px; padding:2px 7px; font-size:12px; direction:ltr; display:inline-block}
+.calc-note{font-size:11.5px; color:#9b8fa3; margin-top:16px; line-height:1.9}
+
+/* ---------- templates ---------- */
+.tpl-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:34px}
+.tpl{background:#fff; border:1px solid var(--ln); border-radius:18px; padding:22px; display:flex; flex-direction:column}
+.tpl .tagline{font-size:11px; font-weight:600; color:var(--p); background:#f7f0fa; border-radius:999px; padding:4px 10px; align-self:flex-start}
+.tpl h3{font-size:16.5px; margin:12px 0 6px}
+.tpl p.sub{font-size:12.5px; color:var(--mut); margin-bottom:14px}
+.tpl ul{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px}
+.tpl li{display:flex; gap:8px; font-size:12.5px; color:#453a4c; line-height:1.6}
+.tpl li svg{width:14px; height:14px; flex:none; margin-top:4px; color:#1f9c57}
+.tpl .foot{margin-top:16px; font-size:11px; color:#9b8fa3; border-top:1px solid var(--ln); padding-top:12px}
+.proposal-note{background:#fff8f4; border:1px solid #f7d9cc; color:#8a4a2e; border-radius:14px; padding:14px 16px;
+  font-size:12.5px; line-height:1.85; margin-top:22px}
+
+/* ---------- sector page ---------- */
+.sp-hero{padding:52px 0 30px; background:radial-gradient(120% 90% at 100% 0%, #f8eefc 0%, #fff 60%); overflow:hidden}
+.sp-hero h1{font-size:clamp(26px,3.2vw,42px); margin:16px 0 0; line-height:1.42}
+.sp-hero p.lead{font-size:clamp(15px,1.3vw,17px); color:var(--mut); margin-top:14px; max-width:36em}
+.sp-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:34px}
+.convo{background:#fff; border:1px solid var(--ln); border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:8px; box-shadow:0 1px 2px rgba(31,20,36,.04)}
+.convo .who{font-size:11.5px; font-weight:600; color:var(--p); margin-bottom:4px; display:flex; align-items:center; gap:6px}
+.convo .who span{font-weight:400; color:#9b8fa3}
+.cb{font-size:12.5px; line-height:1.7; padding:9px 12px; border-radius:13px; max-width:92%}
+.cb.in{background:#f7f3f9; border:1px solid #eee5f1; align-self:flex-start; border-start-start-radius:5px}
+.cb.out{background:#efe0f6; border:1px solid #e5d2ef; align-self:flex-end; border-start-end-radius:5px; color:#2b1431}
+.cb.ok{background:#eaf7ef; border:1px solid #cfeada; color:#17663a; font-weight:500}
+.sector-cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
+.other-sectors{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
+.other-sectors a{font-size:12.5px; border:1px solid var(--ln); border-radius:999px; padding:8px 15px; color:var(--mut)}
+.other-sectors a:hover{border-color:#d9c8e2; color:var(--p)}
+.sp-faq{max-width:800px; margin:32px auto 0}
+
+/* ---------- legal / policy pages ---------- */
+.doc{max-width:820px; margin:0 auto}
+.doc h2{font-size:22px; margin:34px 0 10px}
+.doc h3{font-size:16px; margin:22px 0 8px}
+.doc p, .doc li{font-size:14px; color:#453a4c; line-height:1.95}
+.doc ul{padding-inline-start:20px; margin:10px 0}
+.doc .draft{background:#fff8f4; border:1px solid #f7d9cc; color:#8a4a2e; border-radius:14px; padding:14px 16px;
+  font-size:12.5px; line-height:1.85; margin-bottom:26px}
+.ph-inline{display:inline-block; border-bottom:1.5px dashed #c9b4d3; color:#8d7f96; min-width:120px; text-align:center; font-size:12.5px; padding:0 6px}
+.sec-cards{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:26px}
+.sec-card{background:#fff; border:1px solid var(--ln); border-radius:18px; padding:22px}
+.sec-card h3{font-size:15.5px; margin-bottom:8px}
+.sec-card p{font-size:13px; color:var(--mut); line-height:1.85}
+.target{border:1.5px dashed #d6c7dd; border-radius:18px; padding:20px; background:#fcfafd; margin-top:16px}
+.target h3{font-size:15px; margin-bottom:6px}
+.target .date{display:inline-block; border:1.5px dashed #c9b4d3; color:#8d7f96; border-radius:8px; padding:5px 14px; font-size:12px; margin-top:10px}
+
+/* ---------- footer ---------- */
+.foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:24px; padding:34px 0 8px; text-align:start}
+.foot-grid h4{font-size:12px; color:#cdbfd4; margin-bottom:10px; font-weight:600}
+.foot-grid a{display:block; font-size:12.5px; color:#9b8fa3; padding:3px 0}
+.foot-grid a:hover{color:#f4eef6}
+.foot-brand{display:flex; align-items:center; gap:9px; margin-bottom:10px}
+.foot-brand img{width:30px; height:auto; filter:brightness(0) invert(1); opacity:.9}
+.foot-brand b{color:#fff; font-size:15px}
+.foot-brand small{display:block; font-size:9px; letter-spacing:2px; color:#9b8fa3}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.08); margin-top:18px; padding-top:16px; display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; font-size:11.5px; color:#8f8199}
+
+@media (max-width:980px){
+  .calc, .tpl-grid, .sp-grid, .sec-cards, .foot-grid{grid-template-columns:1fr}
+  .foot-grid{gap:18px}
+  .vs-frame{max-height:none}
+}
+@media (max-width:560px){
+  .calc-nums{grid-template-columns:1fr}
+  .calc-num b{font-size:23px}
+}
+
+
+/* ---------- mobile nav ---------- */
+.nav-in{position:relative}
+.nav-burger{display:none; align-items:center; justify-content:center; width:38px; height:38px; flex:none; padding:0;
+  border:1px solid var(--ln); background:#fff; border-radius:11px; color:var(--p); font-size:17px; line-height:1; cursor:pointer}
+.nav-links.open{display:flex; flex-direction:column; align-items:stretch; gap:0; position:absolute; top:100%; inset-inline:0;
+  background:#fff; padding:6px 16px 12px; border-bottom:1px solid var(--ln); box-shadow:0 26px 40px -30px rgba(31,20,36,.5); z-index:45}
+.nav-links.open > a, .nav-links.open .nav-drop > a{padding:12px 2px; border-bottom:1px solid #f4eef6; font-size:14.5px}
+.nav-links.open .nav-drop{width:100%}
+.nav-links.open .nav-drop > a::after{margin-inline-start:auto}
+.nav-links.open .nav-menu{position:static; display:block; box-shadow:none; border:0; padding:0 0 6px; margin:0; min-width:0}
+.nav-links.open .nav-menu a{padding:9px 14px; border:0; font-size:13.5px; color:var(--mut)}
+@media (max-width:980px){
+  .nav-burger{display:inline-flex}
+  .nav-in{gap:10px}
+}
+
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr; gap:36px}
+  .hero{padding:40px 0 26px}
+  .chat-body{min-height:0}
+  .proof-grid{grid-template-columns:repeat(2,1fr)}
+  .prob-grid,.steps,.sector-grid,.price-grid,.does-grid,.contact-grid{grid-template-columns:1fr}
+  .price-grid{gap:14px}
+  .plan.feat-plan{order:-1}
+  .sec{padding:56px 0}
+  .nav-links{display:none}
+  .nav-wa{display:flex}
+  .nav-in{height:62px}
+  .contact-grid{gap:30px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  h1{font-size:26px; line-height:1.5}
+  .hero-cta .btn{flex:1 1 100%}
+  .msg{max-width:92%; font-size:12.5px}
+  .proof-grid{grid-template-columns:1fr 1fr; gap:9px}
+  .ph:last-child{grid-column:1 / -1}
+  .ph{min-height:66px; font-size:10.5px}
+  .price b{font-size:30px}
+  .badge{inset-inline-start:auto; inset-inline-end:20px; transform:none}
+  .foot-in{justify-content:center; text-align:center}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">
+      <img src="../assets/logo-icon.png" alt="Zahal">
+      <span><b>زاهل</b><small>ZAHEL</small></span>
+    </a>
+    <nav class="nav-links"><a href="../index.html#problem">ليه زاهل</a><a href="../index.html#how">إزاي بيشتغل</a><a href="../index.html#demo">جرّب الديمو</a><div class="nav-drop"><a href="#sectors">القطاعات</a><div class="nav-menu"><a href="../real-estate/index.html">عقار ومقاولات</a><a href="../clinics/index.html">عيادات ومراكز طبية</a><a href="../stores/index.html">متاجر وتجزئة</a></div></div><a href="../index.html#pricing">الباقات</a><a href="../security/index.html">الأمان</a></nav>
+    <a class="lang-link" href="../en/index.html">English</a>
+    <a class="btn btn-p nav-wa" href="../#contact">كلّمنا</a>
+    <button class="nav-burger" type="button" aria-label="menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+<script>
+document.addEventListener('click', function (e) {
+  var links = document.querySelector('.nav-links'), btn = e.target.closest('.nav-burger');
+  if (!links) return;
+  if (btn) { var on = links.classList.toggle('open'); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); return; }
+  if (!e.target.closest('.nav-links')) links.classList.remove('open');
+});
+</script><main>
+<section class="sp-hero">
+  <div class="wrap">
+    <span class="pill"><span class="dot"></span> الأمان والبيانات</span>
+    <h1>بيانات عملائك مش منتج. إحنا بنحرسها.</h1>
+    <p class="lead">الصفحة دي بتقول بالظبط إيه اللي بيحصل ببيانات المحادثات: وين بتتخزن، مين بيشوفها، وإيه اللي مش بنعمله بيها.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap doc">
+    <div class="draft"><b>مسودة محتوى:</b> الصفحة دي مقترح شكل صفحة الأمان. كل خانة متقطّعة (زي <span class="ph-inline">—</span>) لسه محتاجة رقم أو اسم رسمي من زاهل، ومفيش هنا ادعاء شهادة أو اعتماد مش حاصلين عليه.</div>
+    <div class="proposal-note" style="background:#fff; border-color:var(--ln); color:var(--mut)">
+<b>مفتاح الصفحة:</b> «مؤكد» = كلام من زاهل نفسه · «مقترح» = نص بنقترحه للمراجعة · «يُحدد» = خانة فاضية تتعبأ من زاهل قبل النشر.
+</div>
+
+    <h2>1. مفيش تدريب على بيانات العملاء</h2>
+    <p><b>مؤكد:</b> محادثات عملائك وبياناتهم مش بتُستخدم لتدريب موديلات زاهل، ولا موديلات أي جهة تانية. البيانات بتتستخدم لتشغيل حسابك وردود زاهل على عملائك بس.</p>
+
+    <h2>2. وين بتتخزن البيانات</h2>
+    <p><b>يُحدد:</b> منطقة الاستضافة <span class="ph-inline">منطقة الاستضافة</span> ومزوّد الاستضافة <span class="ph-inline">اسم المزوّد</span>، ويتكتب هنا شكل التشفير أثناء النقل والتخزين بعد تأكيده من فريق التشغيل.</p>
+    <div class="sec-cards">
+      <div class="sec-card"><h3>مكان التخزين</h3><p>منطقة الاستضافة: <span class="ph-inline">—</span><br>مزوّد الاستضافة: <span class="ph-inline">—</span></p></div>
+      <div class="sec-card"><h3>مدة الاحتفاظ</h3><p>مدة الاحتفاظ بالمحادثات: <span class="ph-inline">— يوم/شهر</span><br>مدة الاحتفاظ بالتسجيلات الصوتية: <span class="ph-inline">—</span></p></div>
+    </div>
+
+    <h2>3. الوصول: مين بيشوف إيه</h2>
+    <p><b>مقترح:</b> الوصول لبيانات الحساب بيكون بالدور — مدير الحساب، محرر المحتوى، ومشاهد — وكل وصول أو تعديل بيتسجل في سجل تدقيق يظهر لصاحب الحساب.</p>
+    <p><b>مؤكد:</b> فريق زاهل مش بيقرأ محادثات العملاء إلا بطلب من العميل نفسه أو لغرض دعم فني بموافقته.</p>
+
+    <h2>4. حماية البيانات الشخصية (PDPL)</h2>
+    <p><b>مقترح:</b> التعامل مع البيانات مبني على متطلبات نظام حماية البيانات الشخصية في السعودية (PDPL): جمع الحد الأدنى من البيانات، إفصاح واضح عن الغرض، وتمكين صاحب البيانات من حقوقه.</p>
+    <p><b>يُحدد:</b> تاريخ مراجعة الالتزام: <span class="ph-inline">—</span> · الجهة القانونية المراجِعة: <span class="ph-inline">—</span></p>
+
+    <h2>5. الوصول والحذف</h2>
+    <p><b>مقترح:</b> أي عميل يقدر يطلب نسخة من بياناته أو حذفها. الطلب بيوصل من نفس قناة التواصل، وبيتنفذ خلال <span class="ph-inline">— يوم عمل</span>، وبيتأكد بإشعار مكتوب.</p>
+    <p><b>يُحدد:</b> طريقة استقبال الطلبات: <span class="ph-inline">إيميل / فورم / واتساب</span></p>
+
+    <h2>6. الشهادات: هدف، مش شهادة</h2>
+    <p>الشهادات دي <b>أهداف</b> بنشتغل عليها، ومفيش هنا ادعاء إنها حاصلة. التاريخ بيتحط لما يبقى فيه موعد مؤكد.</p>
+    <div class="sec-cards">
+      <div class="target"><h3>SOC 2 Type II</h3><p>الحالة: هدف — مش شهادة حاصلة.</p><span class="date">التاريخ المستهدف: —</span></div>
+      <div class="target"><h3>ISO/IEC 27001</h3><p>الحالة: هدف — مش شهادة حاصلة.</p><span class="date">التاريخ المستهدف: —</span></div>
+    </div>
+
+    <h2>7. إيه اللي بنقوله للعميل قبل ما يبدأ</h2>
+    <p><b>مقترح:</b> قبل التفعيل بيوصل للعميل ملخص مكتوب: البيانات اللي بتتخزن، مدة الاحتفاظ، مين بيشوفها، وإزاي يطلب حذفها — ويوافق عليه قبل ما يشغّل زاهل.</p>
+
+    <h2>8. التواصل في مسائل البيانات</h2>
+    <p>البريد: <a href="mailto:hi@enmardigital.com">hi@enmardigital.com</a> · الرقم الموحّد: <a href="tel:+966920010094">920010094</a></p>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><img src="../assets/logo-icon.png" alt=""><span><b>زاهل</b><small>ZAHEL</small></span></div>
+        <div style="font-size:12px; color:#9b8fa3; line-height:1.9">مساعد خدمة عملاء بالذكاء الاصطناعي، يرد ويحجز ويحوّل — صوت وواتساب.</div>
+      </div>
+      <div><h4>القطاعات</h4><a href="../real-estate/index.html">عقار ومقاولات</a><a href="../clinics/index.html">عيادات ومراكز طبية</a><a href="../stores/index.html">متاجر وتجزئة</a></div><div><h4>المنتج</h4><a href="../index.html#demo">جرّب الديمو</a><a href="../index.html#pricing">الباقات</a><a href="../index.html#templates">القوالب الجاهزة</a></div><div><h4>الشركة</h4><a href="../security/index.html">الأمان والبيانات</a><a href="../privacy/index.html">سياسة الخصوصية</a><a href="../index.html#contact">تواصل معنا</a><a href="../en/index.html">English</a></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 زاهل. جميع الحقوق محفوظة.</span><span>نسخة مقترحة للمراجعة — الأرقام واللوجوهات تتحدّث من بيانات زاهل.</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
