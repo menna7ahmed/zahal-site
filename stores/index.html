@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>زاهل للمتاجر — المقاس والتوصيل والإرجاع في ثانية</title>
+<title>زاهل للمتاجر — المقاس والتوصيل والإرجاع بدون انتظار</title>
 <meta name="description" content="زاهل يرد على أسئلة المقاسات والتوفر والتوصيل والإرجاع، يتابع الطلب، ويحوّل للموظف عند الحاجة — والعميل بيكمل شراء.">
-<meta property="og:title" content="زاهل للمتاجر — المقاس والتوصيل والإرجاع في ثانية">
+<meta property="og:title" content="زاهل للمتاجر — المقاس والتوصيل والإرجاع بدون انتظار">
 <meta property="og:description" content="زاهل يرد على أسئلة المقاسات والتوفر والتوصيل والإرجاع، يتابع الطلب، ويحوّل للموظف عند الحاجة — والعميل بيكمل شراء.">
 <meta property="og:type" content="website">
 <link rel="alternate" hreflang="ar" href="https://menna7ahmed.github.io/zahal-site/stores/index.html">
@@ -403,6 +403,12 @@ footer{background:var(--dark); color:#8f8199; padding:0 0 34px; font-size:11.5px
 }
 
 
+/* ---------- draft bar ---------- */
+.draft-bar{background:#fff8f4; border-top:1px solid #f7d9cc; color:#8a4a2e; font-size:11.5px; text-align:center;
+  padding:6px 14px; line-height:1.5; letter-spacing:.2px}
+.draft-bar b{font-weight:700}
+@media (max-width:560px){ .draft-bar{font-size:10.5px; padding:5px 10px} }
+
 /* ---------- responsive ---------- */
 @media (max-width:980px){
   .hero-grid{grid-template-columns:1fr; gap:36px}
@@ -444,6 +450,7 @@ footer{background:var(--dark); color:#8f8199; padding:0 0 34px; font-size:11.5px
     <a class="btn btn-p nav-wa" href="../#contact">كلّمنا</a>
     <button class="nav-burger" type="button" aria-label="menu" aria-expanded="false">&#9776;</button>
   </div>
+  <div class="draft-bar">نسخة مقترحة للمراجعة — مش الموقع الرسمي لزاهل</div>
 </header>
 <script>
 document.addEventListener('click', function (e) {
@@ -452,11 +459,12 @@ document.addEventListener('click', function (e) {
   if (btn) { var on = links.classList.toggle('open'); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); return; }
   if (!e.target.closest('.nav-links')) links.classList.remove('open');
 });
-</script><main>
+</script>
+<main>
 <section class="sp-hero">
   <div class="wrap">
     <span class="pill"><span class="dot"></span> القطاعات · متاجر وتجزئة</span>
-    <h1>سؤال المقاس والتوصيل بيوقف البيع. زاهل بيرد في ثانية.</h1>
+    <h1>سؤال المقاس والتوصيل بيوقف البيع. زاهل بيرد على مدار الساعة.</h1>
     <p class="lead">أغلب اللي بيسأل في المتجر سؤال واحد ويتنظر الرد: مقاس، لون، توصيل، أو إرجاع. زاهل بيرد عليه من كتالوجك، ويسيب لفريقك الطلبات الكبيرة والشكاوى.</p>
     <div class="sector-cta">
       <a class="btn btn-o" href="#demo">جرّب ديمو القطاع</a>
@@ -497,7 +505,7 @@ document.addEventListener('click', function (e) {
           <div class="chat-top">
             <div class="chat-av"><img src="../assets/logo-icon.png" alt=""></div>
             <div class="chat-who">زاهل <small id="demoSub">متاجر · بيرد دلوقتي</small></div>
-            <span class="chat-badge">ديمو توضيحي</span>
+            <span class="chat-badge">ديمو توضيحي — ردود مكتوبة</span>
           </div>
           <div class="demo-log" id="demoLog" aria-live="polite"></div>
           <div class="chips" id="demoChips"></div>
